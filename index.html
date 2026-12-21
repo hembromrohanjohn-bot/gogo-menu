@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOGO Restaurant · Menu</title>
+<meta name="theme-color" content="#1d4560">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1d4560; --navy-2:#173a52; --cream:#e3eab0; --cream-dim:#c9d19a;
+    --veg:#7fd17f; --nonveg:#ff8a7a;
+    --display:'Bowlby One', 'Arial Black', sans-serif;
+    --body:'Archivo', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--navy);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header{padding:32px 0 18px}
+  .hero{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .hero > div:first-child{min-width:0}
+  .title{font-family:var(--display);line-height:.86;letter-spacing:-.01em;text-transform:uppercase}
+  .title .big{display:block;font-size:clamp(52px,17vw,150px)}
+  .title .small{display:block;font-size:clamp(24px,7.7vw,68px)}
+  .badge{display:inline-block;margin-top:12px;border:2px solid var(--cream);border-radius:999px;padding:5px 14px;
+         font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--navy-2)}
+  .logo{flex:0 0 auto;width:clamp(72px,22vw,190px);aspect-ratio:1;border:3px solid var(--cream);border-radius:50%;
+        display:grid;place-items:center}
+  .logo svg{width:62%;height:auto}
+  .tagline{margin-top:18px;font-weight:800;font-size:clamp(12px,3.3vw,16px);letter-spacing:.05em;text-transform:uppercase}
+
+  /* ---------- Sticky tools ---------- */
+  .tools{position:sticky;top:0;z-index:10;background:var(--navy);padding:10px 0 8px;border-bottom:2px solid var(--cream)}
+  .row{display:flex;gap:8px;align-items:center}
+  .search{flex:1;background:var(--navy-2);border:2px solid var(--cream);border-radius:999px;color:var(--cream);
+          font:600 15px var(--body);padding:9px 16px;outline:none}
+  .search::placeholder{color:var(--cream-dim);opacity:.8}
+  .vegbtn{flex:0 0 auto;background:transparent;border:2px solid var(--cream);color:var(--cream);border-radius:999px;
+          font:800 12px var(--body);letter-spacing:.05em;padding:10px 12px;cursor:pointer;text-transform:uppercase;display:flex;gap:6px;align-items:center}
+  .vegbtn[aria-pressed="true"]{background:var(--cream);color:var(--navy)}
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font:800 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--cream);
+        text-decoration:none;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(227,234,176,.45);white-space:nowrap}
+  .chip.on{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+
+  /* ---------- Menu ---------- */
+  main{padding:34px 0 10px;display:grid;grid-template-columns:1fr;gap:34px 48px}
+  @media (min-width:760px){ main{grid-template-columns:1fr 1fr} }
+  section h2{font-family:var(--display);font-size:clamp(26px,6.5vw,34px);text-transform:uppercase;line-height:1;
+             display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:8px;border-bottom:4px solid var(--cream)}
+  section h2 .cur{font-family:var(--body);font-weight:800;font-size:18px}
+  section .note{font-size:12px;font-weight:600;color:var(--cream-dim);margin-top:6px;letter-spacing:.03em;text-transform:uppercase}
+  .sub{font-family:var(--display);font-size:16px;letter-spacing:.02em;margin:16px 0 2px;text-transform:uppercase;color:var(--cream-dim)}
+  ul{list-style:none}
+  li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(227,234,176,.55)}
+  li .name{min-width:0;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:baseline;gap:8px}
+  li .qty{font-weight:600;font-size:12px;color:var(--cream-dim);text-transform:none;letter-spacing:0}
+  li .price{font-weight:800;font-size:16px;white-space:nowrap}
+  .dot{flex:0 0 auto;width:11px;height:11px;border:1.5px solid currentColor;border-radius:2px;display:inline-grid;place-items:center;transform:translateY(1px)}
+  .dot::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .dot.v{color:var(--veg)} .dot.n{color:var(--nonveg)}
+  .empty{display:none;text-align:center;padding:40px 0;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+
+  /* ---------- Info blocks ---------- */
+  .info{display:grid;grid-template-columns:1fr;gap:20px;padding:30px 0 10px}
+  @media (min-width:760px){ .info{grid-template-columns:1fr 1fr} }
+  .info h3{font-family:var(--display);font-size:28px;text-transform:uppercase;line-height:1;margin-bottom:8px}
+  .info p{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;line-height:1.5}
+  .card{background:var(--cream);color:var(--navy);border-radius:14px;padding:16px 18px}
+  .card h4{font-family:var(--display);font-size:20px;text-transform:uppercase;margin-bottom:6px}
+  .card a{color:var(--navy);font-weight:800;font-size:18px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .card small{display:block;font-weight:600;font-size:12px;margin-top:6px}
+  .pill{display:inline-block;margin-top:12px;border:2px solid var(--cream);border-radius:999px;padding:7px 16px;font-weight:800;font-size:13px;letter-spacing:.04em}
+  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;padding:22px 0 34px;
+         border-top:2px solid var(--cream);margin-top:22px}
+  .legend{display:flex;gap:14px;align-items:center}
+  .legend span{display:inline-flex;gap:6px;align-items:center}
+
+  /* ---------- Add buttons ---------- */
+  li .right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .add{font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--cream);
+       border:2px solid var(--cream);border-radius:999px;padding:5px 12px;cursor:pointer;min-width:74px}
+  .add:active{transform:scale(.95)}
+  .step{display:inline-flex;align-items:center;background:var(--cream);color:var(--navy);border-radius:999px;min-width:74px;justify-content:space-between}
+  .step button{background:none;border:0;color:var(--navy);font:800 17px var(--body);width:26px;height:28px;cursor:pointer;line-height:1}
+  .step span{font-weight:800;font-size:14px;min-width:14px;text-align:center}
+
+  /* ---------- Order bar + sheet ---------- */
+  body.has-cart{padding-bottom:84px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+       background:var(--navy);border-top:2px solid var(--cream);display:none}
+  body.has-cart .bar{display:block}
+  .bar button{width:100%;max-width:940px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;
+       background:var(--cream);color:var(--navy);border:0;border-radius:14px;padding:13px 18px;font:800 15px var(--body);
+       text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+  .sheet{position:fixed;inset:0;z-index:30;background:rgba(10,25,36,.6);display:none;align-items:flex-end;justify-content:center}
+  .sheet.open{display:flex}
+  .panel{background:var(--navy);border:2px solid var(--cream);border-bottom:0;border-radius:20px 20px 0 0;width:100%;max-width:620px;
+         max-height:88vh;display:flex;flex-direction:column;padding:18px 20px calc(16px + env(safe-area-inset-bottom))}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:4px solid var(--cream)}
+  .panel-head h2{font-family:var(--display);font-size:28px;text-transform:uppercase}
+  .x{background:none;border:2px solid var(--cream);color:var(--cream);border-radius:50%;width:34px;height:34px;font:800 18px var(--body);cursor:pointer}
+  .lines{overflow-y:auto;flex:1;margin:4px 0}
+  .lines li .sum{font-weight:800;min-width:52px;text-align:right}
+  .total{display:flex;justify-content:space-between;font-family:var(--display);font-size:24px;padding:12px 0;border-top:2px solid var(--cream)}
+  .fields{display:flex;gap:8px;margin-bottom:10px}
+  .fields input{background:var(--navy-2);border:2px solid var(--cream);border-radius:10px;color:var(--cream);font:600 15px var(--body);padding:9px 12px;outline:none;min-width:0}
+  .fields input#table{width:96px;flex:0 0 auto} .fields input#note{flex:1}
+  .fields input::placeholder{color:var(--cream-dim)}
+  .actions{display:flex;gap:8px}
+  .actions button{flex:1;border-radius:12px;padding:13px;font:800 14px var(--body);text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+  .send{background:var(--cream);color:var(--navy);border:0}
+  .clear{background:transparent;color:var(--cream);border:2px solid var(--cream);flex:0 0 auto!important;padding:13px 16px!important}
+  .hint{font-size:12px;font-weight:600;color:var(--cream-dim);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <h1 class="title"><span class="big">GOGO</span><span class="small">Restaurant</span></h1>
+      <span class="badge">Near Pathna Block, Barharwa</span>
+    </div>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#e3eab0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M38 22c-4 6 4 9 0 15M50 18c-4 7 4 10 0 18M62 22c-4 6 4 9 0 15"/>
+        <path d="M14 48h72c0 20-16 34-36 34S14 68 14 48z"/>
+        <path d="M30 88h40"/>
+        <path d="M72 30l14-14M80 34l10-10"/>
+      </svg>
+    </div>
+  </div>
+  <p class="tagline">Breakfast | Tandoor | Chinese | Biryani | Dine in | Take away</p>
+</header>
+
+<div class="tools">
+  <div class="wrap">
+    <div class="row">
+      <input class="search" id="q" type="search" placeholder="Search the menu…" autocomplete="off" aria-label="Search the menu">
+      <button class="vegbtn" id="vegOnly" aria-pressed="false"><span class="dot v"></span>Veg only</button>
+    </div>
+    <nav class="chips" id="chips"></nav>
+  </div>
+</div>
+
+<main class="wrap" id="menu"></main>
+<p class="wrap empty" id="empty">Nothing matches — try another word.</p>
+
+<div class="wrap">
+  <div class="info">
+    <div>
+      <h3>Allergies?</h3>
+      <p>Just let our servers know — we've got you covered!</p>
+      <span class="pill">FSSAI Lic. No. 2116217000099</span>
+    </div>
+    <div class="card">
+      <h4>Order at home</h4>
+      <a href="tel:+919296954440">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        92969 54440
+      </a>
+      <small>Also on DashDine — order from home.</small>
+    </div>
+  </div>
+  <footer>
+    <span>GOGO Restaurant · Near Pathna Block, Barharwa</span>
+    <span class="legend"><span><i class="dot v"></i>Veg</span><span><i class="dot n"></i>Non-veg</span><span>Prices in ₹</span></span>
+  </footer>
+</div>
+
+<div class="bar"><button id="openCart"><span id="barCount">0 items</span><span>View order · ₹<b id="barTotal">0</b> ›</span></button></div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+    <div class="panel-head"><h2 id="orderTitle">Your order</h2><button class="x" id="closeCart" aria-label="Close">×</button></div>
+    <ul class="lines" id="lines"></ul>
+    <div class="total"><span>Total</span><span>₹<span id="sheetTotal">0</span></span></div>
+    <div class="fields">
+      <input id="table" inputmode="numeric" placeholder="Table no." aria-label="Table number">
+      <input id="note" placeholder="Note (less spicy, no onion…)" aria-label="Note for the kitchen">
+    </div>
+    <div class="actions">
+      <button class="clear" id="clearCart">Clear</button>
+      <button class="send" id="sendOrder">Send order on WhatsApp</button>
+    </div>
+    <p class="hint">Or just show this screen to your server.</p>
+  </div>
+</div>
+
+<script>
+/* ===== Menu data — edit prices/items here =====
+   Each item: [name, price] or [name, price, "note"]  (note = pcs / size)
+   Veg / non-veg is detected from the name (egg, chicken, mutton, fish, keema, omelette). */
+const MENU = [
+  { id:"breakfast", title:"Breakfast", groups:[
+    { sub:"Anda / Paratha", items:[
+      ["Boiled Egg",30,"2 pcs"],["Double Omelette",60],["Plain Paratha",30],["Aloo Paratha",40],["Sattu Paratha",40],["Paneer Paratha",70] ]} ]},
+  { id:"starters", title:"Starters", groups:[
+    { sub:"Veg Starters", items:[
+      ["Paneer Chilli",160],["Paneer Manchurian",160],["Paneer Pakoda",160],["Paneer Crispy",180],["Paneer Chatpata",210],
+      ["Crispy Babycorn",160],["Crispy Babycorn Chilli",170],["Veg Manchurian",160],["Mushroom Chilli",170],
+      ["Masala Papad",60],["Fried Papad",25],["Roasted Papad",20],["Plain Chips",50] ]},
+    { sub:"Non-Veg Starters", items:[
+      ["Chicken Pakoda",150,"10 pcs"],["Egg Chilli",130],["Chicken Chilli",180],["Chicken Manchurian",180],
+      ["Chicken Lollipop",180,"4 pcs"],["Chicken Masala",180],["Chicken 65",190],["Chicken Crispy",190] ]},
+    { sub:"Veg Tandoor", items:[
+      ["Paneer Tikka Kebab",200,"6 pcs"],["Mushroom Tikka",280],["Paneer Malai Tikka",240],["Paneer Kali Mirch Kebab",290],["Hara Bhara Kebab",260] ]},
+    { sub:"Non-Veg Tandoor", items:[
+      ["Tandoori Chicken",420,"Full"],["Tandoori Chicken",220,"Half"],["Chicken Tikka Kebab",220,"8 pcs"],
+      ["Chicken Malai Tikka",260],["Chicken Seekh Kebab",270],["Chicken Garlic Kebab",280] ]} ]},
+  { id:"thali", title:"Special Thali", groups:[ { items:[
+      ["Veg Thali",80],["Veg Special Thali",120],["Egg Thali",120],["Fish Thali",140],["Chicken Thali",150] ]} ]},
+  { id:"main", title:"Main Course", groups:[
+    { sub:"Veg Main Course", items:[
+      ["Paneer Masala",180],["Paneer Do Pyaza",180],["Paneer Kadai",220],["Paneer Butter Masala",240],["Paneer Tikka Butter Masala",260],
+      ["Paneer Lababdar",240],["Matar Paneer",160],["Shahi Paneer Korma",280],["Palak Paneer",270],["Aloo Palak",130],["Veg Kadai",220],
+      ["Veg Handi",210],["Mushroom Paneer Masala",210],["Mushroom Masala",180],["Mushroom Kadai",200],["Aloo Do Pyaza",120],
+      ["Aloo Dum",130],["Kashmiri Aloo Dum",190],["Aloo Jeera",110],["Mix Veg",170],["Kaju Masala",220] ]},
+    { sub:"Non-Veg Main Course", items:[
+      ["Egg Bhurji",80],["Egg Curry",130],["Egg Masala",140],["Chicken Kassa",180,"4 pcs"],["Chicken Masala",200,"4 pcs"],
+      ["Butter Chicken",240,"4 pcs"],["Chicken Tikka Masala",240],["Chicken Tikka Butter Masala",260],["Chicken Kadai",240],
+      ["Chicken Handi",230],["Chicken Bharta",250],["Chicken Do Pyaza",220],["Chicken Curry",180],["Chicken Tandoor Butter Masala",260],
+      ["Mutton Masala",240,"2 pcs"],["Mutton Butter Masala",270],["Mutton Kadai",460,"4 pcs"],["Mutton Handi",460,"4 pcs"],
+      ["Mutton Curry",240,"2 pcs"],["Mutton Do Pyaza",240,"2 pcs"],["Mutton Kassa",250,"2 pcs"] ]} ]},
+  { id:"daal", title:"Daal", groups:[ { items:[
+      ["Yellow Dal Fry",100],["Dal Tadka",120,"Chana dal"],["Mix Dal Tadka",130],["Dal Makhani",180] ]} ]},
+  { id:"rice", title:"Rice", groups:[
+    { sub:"Biryani & Rice", items:[
+      ["Veg Biryani",140],["Paneer Biryani",170],["Aloo Biryani",130],["Egg Biryani",140],["Chicken Biryani",160],["Mutton Biryani",260],
+      ["Jeera Rice",120],["Ghee Rice",150],["Steamed Rice",70],["Veg Pulao",160],["Paneer Pulao",280],["Special Pulao",140] ]},
+    { sub:"Fried Rice (Chinese)", items:[
+      ["Veg Fried Rice",130],["Mix Veg Fried Rice",160],["Mushroom Fried Rice",160],["Paneer Fried Rice",160],
+      ["Egg Fried Rice",140],["Chicken Fried Rice",150],["Egg Chicken Fried Rice",170] ]} ]},
+  { id:"breads", title:"Breads", groups:[ { items:[
+      ["Plain Naan",35],["Butter Naan",50],["Garlic Naan",55],["Cheese Naan",70],["Cheese Garlic Naan",90],["Kashmiri Naan",80],
+      ["Tawa Roti",10],["Tandoori Roti",20],["Tandoori Butter Roti",30],["Lachha Paratha",50],["Plain Kulcha",50],
+      ["Masala Kulcha",70],["Chicken Keema Kulcha",70] ]} ]},
+  { id:"noodles", title:"Noodles", groups:[ { items:[
+      ["Veg Noodles",80],["Paneer Noodles",130],["Veg Mix Noodles",150],["Veg Hakka Noodles",130],["Egg Noodles",100],
+      ["Chicken Noodles",130],["Chicken Egg Noodles",160] ]} ]},
+  { id:"soups", title:"Soups", groups:[ { items:[
+      ["Veg Sweet Corn Soup",100],["Veg Hot & Sour Soup",110],["Mushroom Soup",120],["Veg Noodle Soup",110],["Lemon Coriander Soup",120],
+      ["Veg Mix Manchow Soup",110],["Chicken Lemon Coriander Soup",130],["Chicken Clear Soup",130],["Chicken Noodle Soup",120],
+      ["Chicken Hot & Sour Soup",120],["Chicken Manchow Soup",130] ]} ]},
+  { id:"beverages", title:"Beverages", groups:[ { items:[
+      ["Milk Tea",25],["Lemon Tea",15],["Coffee",40],["Jaljeera",20],["Sweet Curd",40],["Water",20] ]} ]},
+  { id:"dessert", title:"Dessert", groups:[
+    { sub:"Raita", items:[
+      ["Dahi Raita",40],["Mix Raita",70],["Onion Raita",70] ]},
+    { sub:"Sweets", items:[
+      ["Gulab Jamun",20],["Mishti Doi",40] ]} ]},
+];
+
+const NONVEG = /\b(egg|chicken|mutton|fish|keema|omelette)\b/i;
+const WHATSAPP = '919296954440';   // number that receives WhatsApp orders
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const menuEl = document.getElementById('menu');
+const chipsEl = document.getElementById('chips');
+const toolsEl = document.querySelector('.tools');
+
+/* Flat item index: key -> {name, qty, price, t} */
+const ITEMS = {};
+
+menuEl.innerHTML = MENU.map(sec => `
+  <section id="${sec.id}">
+    <h2>${esc(sec.title)}<span class="cur">₹</span></h2>
+    ${sec.note ? `<p class="note">${esc(sec.note)}</p>` : ''}
+    ${sec.groups.map((g, gi) => `
+      <div class="grp">
+        ${g.sub ? `<h3 class="sub">${esc(g.sub)}</h3>` : ''}
+        <ul>${g.items.map(([n,p,q], ii) => {
+          const t = NONVEG.test(n) ? 'n' : 'v';
+          const key = `${sec.id}-${gi}-${ii}`;
+          ITEMS[key] = { name: n, note: q || '', price: p, t };
+          return `<li data-t="${t}" data-s="${esc((n+' '+(q||'')+' '+sec.title).toLowerCase())}">
+            <span class="name"><i class="dot ${t}" title="${t==='v'?'Veg':'Non-veg'}"></i><span>${esc(n)}${q?` <span class="qty">(${esc(q)})</span>`:''}</span></span>
+            <span class="right"><span class="price">${p}</span><span class="ctl" data-key="${key}"></span></span></li>`;
+        }).join('')}</ul>
+      </div>`).join('')}
+  </section>`).join('');
+
+chipsEl.innerHTML = MENU.map(s => `<a class="chip" href="#${s.id}" data-id="${s.id}">${esc(s.title)}</a>`).join('');
+
+/* ---------- Cart ---------- */
+const STORE = 'gogo-cart-v2';
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) {}
+for (const k in cart) if (!ITEMS[k]) delete cart[k];
+
+const ctlHTML = key => cart[key]
+  ? `<span class="step"><button data-act="dec" aria-label="Remove one">−</button><span>${cart[key]}</span><button data-act="inc" aria-label="Add one">+</button></span>`
+  : `<button class="add" data-act="inc">Add</button>`;
+
+function renderCtl(key){
+  document.querySelectorAll(`.ctl[data-key="${key}"]`).forEach(el => el.innerHTML = ctlHTML(key));
+}
+function change(key, d){
+  cart[key] = (cart[key] || 0) + d;
+  if (cart[key] <= 0) delete cart[key];
+  localStorage.setItem(STORE, JSON.stringify(cart));
+  renderCtl(key); renderCart();
+}
+function renderCart(){
+  const keys = Object.keys(cart);
+  const count = keys.reduce((a,k) => a + cart[k], 0);
+  const total = keys.reduce((a,k) => a + cart[k] * ITEMS[k].price, 0);
+  document.body.classList.toggle('has-cart', count > 0);
+  document.getElementById('barCount').textContent = `${count} item${count===1?'':'s'}`;
+  document.getElementById('barTotal').textContent = total;
+  document.getElementById('sheetTotal').textContent = total;
+  document.getElementById('lines').innerHTML = keys.map(k => {
+    const it = ITEMS[k];
+    return `<li><span class="name"><i class="dot ${it.t}"></i><span>${esc(it.name)}${it.note?` <span class="qty">(${esc(it.note)})</span>`:''}</span></span>
+      <span class="right"><span class="ctl" data-key="${k}">${ctlHTML(k)}</span><span class="sum">₹${cart[k]*it.price}</span></span></li>`;
+  }).join('');
+  if (!count) closeSheet();
+}
+document.querySelectorAll('.ctl').forEach(el => el.innerHTML = ctlHTML(el.dataset.key));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const key = b.closest('.ctl').dataset.key;
+  change(key, b.dataset.act === 'inc' ? 1 : -1);
+});
+
+const sheet = document.getElementById('sheet');
+function openSheet(){ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden'; }
+function closeSheet(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); document.documentElement.style.overflow=''; }
+document.getElementById('openCart').onclick = openSheet;
+document.getElementById('closeCart').onclick = closeSheet;
+sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+document.getElementById('clearCart').onclick = () => {
+  if (!confirm('Remove everything from your order?')) return;
+  const keys = Object.keys(cart); cart = {}; localStorage.removeItem(STORE);
+  keys.forEach(renderCtl); renderCart();
+};
+
+const tableEl = document.getElementById('table');
+const tableParam = new URLSearchParams(location.search).get('table');
+if (tableParam) tableEl.value = tableParam;
+
+document.getElementById('sendOrder').onclick = () => {
+  const keys = Object.keys(cart); if (!keys.length) return;
+  const lines = keys.map(k => { const it = ITEMS[k];
+    return `${cart[k]} x ${it.name}${it.note?` (${it.note})`:''} = ₹${cart[k]*it.price}`; });
+  const total = keys.reduce((a,k) => a + cart[k]*ITEMS[k].price, 0);
+  const table = tableEl.value.trim(), note = document.getElementById('note').value.trim();
+  const msg = `*New order – GOGO Restaurant*${table?`\nTable: ${table}`:''}\n\n${lines.join('\n')}\n\n*Total: ₹${total}*${note?`\nNote: ${note}`:''}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+};
+renderCart();
+
+/* ---------- Search + veg filter ---------- */
+const q = document.getElementById('q'), vegBtn = document.getElementById('vegOnly'), emptyEl = document.getElementById('empty');
+function filter(){
+  const term = q.value.trim().toLowerCase(), veg = vegBtn.getAttribute('aria-pressed') === 'true';
+  let any = false;
+  document.querySelectorAll('#menu section').forEach(sec => {
+    let secAny = false;
+    sec.querySelectorAll('.grp').forEach(g => {
+      let gAny = false;
+      g.querySelectorAll('li').forEach(li => {
+        const ok = (!term || li.dataset.s.includes(term)) && (!veg || li.dataset.t === 'v');
+        li.style.display = ok ? '' : 'none'; if (ok) gAny = true;
+      });
+      g.style.display = gAny ? '' : 'none'; if (gAny) secAny = true;
+    });
+    sec.style.display = secAny ? '' : 'none';
+    chipsEl.querySelector(`[data-id="${sec.id}"]`).style.display = secAny ? '' : 'none';
+    if (secAny) any = true;
+  });
+  emptyEl.style.display = any ? 'none' : 'block';
+  updateActive();
+}
+q.addEventListener('input', filter);
+vegBtn.addEventListener('click', () => { vegBtn.setAttribute('aria-pressed', vegBtn.getAttribute('aria-pressed') !== 'true'); filter(); });
+
+/* ---------- Category chips: one clean jump, no fighting scrolls ---------- */
+const sections = [...document.querySelectorAll('#menu section')];
+let jumping = false, jumpTimer;
+
+function setActive(id){
+  chipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.id === id));
+  const on = chipsEl.querySelector('.chip.on');
+  if (on) {   // scroll only the chip strip sideways — never the page
+    const left = on.offsetLeft - (chipsEl.clientWidth - on.offsetWidth) / 2;
+    chipsEl.scrollTo({ left, behavior: 'smooth' });
+  }
+}
+function updateActive(){
+  if (jumping) return;
+  const line = toolsEl.offsetHeight + 20;
+  let current = null;
+  for (const s of sections) {
+    if (s.style.display === 'none') continue;
+    if (s.getBoundingClientRect().top - line <= 0) current = s.id; else break;
+  }
+  if (!current) current = sections.find(s => s.style.display !== 'none')?.id;
+  // on wide screens two sections share a row; the row with top <= line wins (ok)
+  if (current && !chipsEl.querySelector(`.chip.on[data-id="${current}"]`)) setActive(current);
+}
+
+chipsEl.addEventListener('click', e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  e.preventDefault();
+  const target = document.getElementById(chip.dataset.id);
+  const y = target.getBoundingClientRect().top + window.scrollY - toolsEl.offsetHeight - 12;
+  jumping = true; setActive(chip.dataset.id);
+  window.scrollTo({ top: y, behavior: 'smooth' });
+  clearTimeout(jumpTimer);
+});
+window.addEventListener('scroll', () => {
+  if (jumping) {            // wait until the smooth scroll has settled
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(() => { jumping = false; }, 150);
+    return;
+  }
+  updateActive();
+}, { passive: true });
+updateActive();
+</script>
+</body>
+</html>
