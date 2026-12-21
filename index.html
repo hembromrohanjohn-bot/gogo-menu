@@ -50,13 +50,13 @@
   .chip.on{background:var(--cream);color:var(--navy);border-color:var(--cream)}
 
   /* ---------- Menu ---------- */
-  main{padding:34px 0 10px;display:grid;grid-template-columns:1fr;gap:34px 48px}
+  main.wrap{padding:30px 20px 10px;display:grid;grid-template-columns:1fr;gap:34px 48px}
   @media (min-width:760px){ main{grid-template-columns:1fr 1fr} }
-  section h2{font-family:var(--display);font-size:clamp(26px,6.5vw,34px);text-transform:uppercase;line-height:1;
+  section h2{font-family:var(--display);font-size:clamp(26px,6.5vw,34px);text-transform:uppercase;line-height:1.15;padding-top:4px;
              display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:8px;border-bottom:4px solid var(--cream)}
   section h2 .cur{font-family:var(--body);font-weight:800;font-size:18px}
   section .note{font-size:12px;font-weight:600;color:var(--cream-dim);margin-top:6px;letter-spacing:.03em;text-transform:uppercase}
-  .sub{font-family:var(--display);font-size:16px;letter-spacing:.02em;margin:16px 0 2px;text-transform:uppercase;color:var(--cream-dim)}
+  .sub{font-family:var(--display);font-size:16px;letter-spacing:.02em;margin:22px 0 4px;line-height:1.2;text-transform:uppercase;color:var(--cream-dim)}
   ul{list-style:none}
   li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(227,234,176,.55)}
   li .name{min-width:0;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:baseline;gap:8px}
@@ -397,7 +397,7 @@ function setActive(id){
 }
 function updateActive(){
   if (jumping) return;
-  const line = toolsEl.offsetHeight + 20;
+  const line = toolsEl.offsetHeight + 36;
   let current = null;
   for (const s of sections) {
     if (s.style.display === 'none') continue;
@@ -412,7 +412,7 @@ chipsEl.addEventListener('click', e => {
   const chip = e.target.closest('.chip'); if (!chip) return;
   e.preventDefault();
   const target = document.getElementById(chip.dataset.id);
-  const y = target.getBoundingClientRect().top + window.scrollY - toolsEl.offsetHeight - 12;
+  const y = target.getBoundingClientRect().top + window.scrollY - toolsEl.offsetHeight - 28;
   jumping = true; setActive(chip.dataset.id);
   window.scrollTo({ top: y, behavior: 'smooth' });
   clearTimeout(jumpTimer);
